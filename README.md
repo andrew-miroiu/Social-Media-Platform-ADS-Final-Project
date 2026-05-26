@@ -35,8 +35,8 @@ The communities are displayed as color-coded cards, one per group. Each card sho
 Clone the repository and navigate to the client folder:
 
 ```
-git clone https://github.com/andrew-miroiu/Social-Media-Platform-React-Springboot-
-cd Social-Media-Platform-React-Springboot-/client
+git clone https://github.com/andrew-miroiu/Social-Media-Platform-ADS-Final-Project.git
+cd Social-Media-Platform-ADS-Final-Project/client
 ```
 
 Install dependencies and start the development server:
