@@ -7,6 +7,7 @@ import Feed from "./pages/Feed"
 import Messages from "./pages/Messages"
 import Search from "./pages/Search"
 import Profile from "./pages/Profile"
+import DataStructuresPage from "./data-structures/DataStructuresPage"
 import type { User } from "@supabase/supabase-js"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 
@@ -55,6 +56,7 @@ function App() {
         <Route path="/messages" element={<Messages currentUserId={user.id} />} />
         <Route path="/search" element={<Search currentUserId={user.id} />} />
         <Route path="/profile/:id" element={<Profile key={user.id} currentUser={user.id} />} />
+        <Route path="/data-structures" element={<DataStructuresPage />} />
       </Routes>
     </BrowserRouter>
   )

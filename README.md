@@ -1,173 +1,49 @@
-# OnlyFriends — Social Media Platform
+# Social Media Platform
 
-A full-stack social media platform built with React, Spring Boot, and Supabase. Features real-time messaging, media sharing, and social interactions.
+A full-stack social media platform where users can create accounts, post content, follow each other, send messages, and browse a feed. Built with React and TypeScript on the frontend and Spring Boot on the backend, with Supabase as the database.
 
-🔗 **Live Demo:** [onlyfriendsjavaedition.netlify.app](https://onlyfriendsjavaedition.netlify.app)
+A dedicated page within the app demonstrates two data structures running on real user data fetched live from the platform.
 
----
+## Data Structures
 
-## Features
+The implementations are located in `client/src/data-structures/`:
 
-- **Authentication** — JWT-based auth + Google OAuth (sign in with Google)
-- **Posts** — Create, like, and comment on photo and video posts
-- **Social Graph** — Follow / unfollow users, personalized feed
-- **Real-time Messaging** — Live one-on-one chat between users
-- **Profiles** — Customizable user profiles with profile pictures
-- **Media Uploads** — Photo and video upload support
-- **Exception Handling** — Global exception handler with structured error responses
-- **Unit Tests** — Service layer tested with JUnit 5 and Mockito
-- **CI/CD Pipeline** — GitHub Actions runs tests on every push and auto-deploys to Render
+`BST.ts` - Binary Search Tree implementation
 
----
+`UnionFind.ts` - Union-Find implementation
 
-## Tech Stack
+`DataStructuresPage.tsx` - the page that fetches real users from the database and runs both structures on them, with visual output
 
-### Frontend
-| Technology | Purpose |
-|---|---|
-| React + TypeScript | UI framework |
-| Tailwind CSS | Styling |
-| Vite | Build tool |
-| Supabase Realtime | Real-time messaging |
+### Binary Search Tree
 
-### Backend
-| Technology | Purpose |
-|---|---|
-| Spring Boot 3 | REST API framework |
-| Spring Security + JWT | Authentication & authorization |
-| Maven | Dependency management |
-| JUnit 5 + Mockito | Unit testing |
+Usernames from the database are inserted into a BST alphabetically. Each new value is compared to the current node and goes left if smaller or right if larger, recursively, until an empty spot is found. This allows search to run in O(log n) time instead of scanning the full list.
 
-### Infrastructure
-| Technology | Purpose |
-|---|---|
-| Supabase | PostgreSQL database + file storage |
-| Docker | Containerization (multi-stage build) |
-| Docker Compose | Local multi-service orchestration |
-| GitHub Actions | CI/CD pipeline |
-| Render | Backend deployment |
-| Netlify | Frontend deployment |
+The tree supports three operations: Insert, which places each username in the correct position, Search, which finds a username by traversing the correct path, and Inorder Traversal, which visits nodes left-root-right and returns all usernames sorted alphabetically.
 
----
+The tree is rendered as an SVG diagram in the browser. Each node is drawn as a circle with the username inside, and edges connect parent nodes to their children. The layout is computed recursively, with the horizontal distance shrinking at each level to keep the tree readable. Users can also type any username into a search field and instantly see whether it exists in the tree.
 
-## Architecture
+### Union-Find
+
+Each user starts as their own separate group. Union operations are applied based on follow relationships, merging connected users into shared communities. To find which group a user belongs to, the Find operation climbs up through parent pointers until it reaches the root of the group.
+
+Two optimizations are implemented: Union by Rank, which attaches the shorter tree under the taller one to keep the structure flat, and Path Compression, which shortens the path to the root during each Find so future lookups are faster.
+
+The communities are displayed as color-coded cards, one per group. Each card shows the group root and all members that belong to it.
+
+## How to Run
+
+Clone the repository and navigate to the client folder:
 
 ```
-┌─────────────────────────────────────────────────┐
-│                   Client (React)                 │
-│         Netlify · TypeScript · Tailwind          │
-└────────────────────┬────────────────────────────┘
-                     │ REST API + JWT
-┌────────────────────▼────────────────────────────┐
-│              Backend (Spring Boot)               │
-│         Render · Docker · GitHub Actions         │
-└──────┬───────────────────────┬──────────────────┘
-       │                       │
-┌──────▼──────┐     ┌──────────▼──────────┐
-│  Supabase   │     │   Supabase Storage  │
-│ PostgreSQL  │     │   (photos, videos)  │
-└─────────────┘     └─────────────────────┘
+git clone https://github.com/andrew-miroiu/Social-Media-Platform-React-Springboot-
+cd Social-Media-Platform-React-Springboot-/client
 ```
 
----
-
-## CI/CD Pipeline
-
-Every push to `main` triggers the GitHub Actions pipeline:
+Install dependencies and start the development server:
 
 ```
-push to main
-     ↓
-[CI] Run JUnit tests (mvn test)
-     ↓ if tests pass
-[CD] Deploy to Render via Deploy Hook
-```
-
----
-
-## Running Locally
-
-### Prerequisites
-- Java 23
-- Node.js 20+
-- Maven
-- Docker (optional)
-
-### Backend
-
-```bash
-cd springboot-todo-api
-# Create application.properties with your environment variables
-mvn spring-boot:run
-```
-
-### Frontend
-
-```bash
-cd Social-Media-App-TypeScript/client
 npm install
 npm run dev
 ```
 
-### With Docker Compose
-
-```bash
-docker compose up
-```
-
-Starts both frontend and backend with a single command.
-
----
-
-## Environment Variables
-
-### Backend (`application.properties`)
-```
-SUPABASE_URL=
-SUPABASE_KEY=
-JWT_SECRET=
-```
-
-### Frontend (`.env`)
-```
-VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
-VITE_API_URL=
-```
-
----
-
-## Project Structure
-
-```
-Social-Media-Platform/
-├── Social-Media-App-TypeScript/   # React frontend
-│   ├── client/
-│   │   ├── src/
-│   │   │   ├── components/
-│   │   │   ├── pages/
-│   │   │   └── lib/
-│   │   └── Dockerfile
-├── springboot-todo-api/           # Spring Boot backend
-│   ├── src/
-│   │   ├── main/java/
-│   │   │   ├── controller/
-│   │   │   ├── service/
-│   │   │   ├── repository/
-│   │   │   ├── model/
-│   │   │   └── security/
-│   │   └── test/
-│   └── Dockerfile
-├── docker-compose.yml
-└── .github/
-    └── workflows/
-        └── ci.yml
-```
-
----
-
-## Author
-
-**Andrei Miroiu**
-- GitHub: [@andrew-miroiu](https://github.com/andrew-miroiu)
-- Email: andrew.miroiu@gmail.com
+Open http://localhost:5173 in the browser, log in with any account, and navigate to `/data-structures` to see both structures running on live data. No backend setup is needed as the frontend connects to a hosted server automatically.
